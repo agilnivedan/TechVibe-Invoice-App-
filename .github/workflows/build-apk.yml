@@ -96,8 +96,8 @@ jobs:
                   applicationId 'com.techvibe.invoice'
                   minSdk 23
                   targetSdk 35
-                  versionCode 2
-                  versionName '1.1'
+                  versionCode 3
+                  versionName '1.2'
               }
           }
           EOF
@@ -161,8 +161,10 @@ jobs:
                   public void print() {
                       runOnUiThread(() -> {
                           if (webView == null) return;
+
                           PrintManager printManager =
                               (PrintManager) getSystemService(Context.PRINT_SERVICE);
+
                           if (printManager == null) return;
 
                           PrintDocumentAdapter adapter =
@@ -212,10 +214,16 @@ jobs:
 
                           fileCallback = callback;
 
-                          startActivityForResult(
-                              params.createIntent(),
-                              FILE_REQUEST
-                          );
+                          try {
+                              startActivityForResult(
+                                  params.createIntent(),
+                                  FILE_REQUEST
+                              );
+                          } catch (Exception e) {
+                              fileCallback.onReceiveValue(null);
+                              fileCallback = null;
+                              return false;
+                          }
 
                           return true;
                       }
@@ -251,6 +259,21 @@ jobs:
                   } else {
                       super.onBackPressed();
                   }
+              }
+
+              @Override
+              protected void onDestroy() {
+                  if (fileCallback != null) {
+                      fileCallback.onReceiveValue(null);
+                      fileCallback = null;
+                  }
+
+                  if (webView != null) {
+                      webView.destroy();
+                      webView = null;
+                  }
+
+                  super.onDestroy();
               }
           }
           EOF
