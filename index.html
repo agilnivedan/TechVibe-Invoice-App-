@@ -23,15 +23,6 @@ textarea{resize:vertical;min-height:60px}
 #logoPreview{max-width:180px;max-height:100px;object-fit:contain;display:none;margin:0 auto 10px}
 .upload-label{display:inline-block;background:#e8f5ff;color:#0759a8;padding:10px 14px;border-radius:7px;cursor:pointer}
 .upload-label input{display:none}
-.ac-banner{background:linear-gradient(125deg,#04152e,#0b376b,#087cf0);border:1px solid var(--ice);border-radius:12px;padding:20px 12px;text-align:center;color:white;margin:14px 0 18px}
-.ac-banner .snow{font-size:30px}.ac-banner h2{border:0;padding:0;margin:5px;color:white;font-size:21px;letter-spacing:1px}
-.ac-banner .line{height:2px;width:60px;background:var(--orange);margin:9px auto}
-.ac-banner .services{color:#c7efff;font-size:12px;font-weight:bold;line-height:1.8}
-.ac-banner .tagline{color:#ffb27f;font-size:11px;margin-top:8px;font-weight:bold}
-.company-details{text-align:center;line-height:1.7;font-size:12px;color:#50647c;padding:0 5px 10px}
-.company-details h2{font-size:19px;border:0;margin:0 0 5px;padding:0;color:var(--navy)}
-.invoice-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.invoice-number{color:var(--blue);font-weight:bold;font-size:15px}
 .service-row{border:1px solid #dce6f0;border-radius:9px;padding:12px;margin-bottom:10px;background:#fbfdff}
 .service-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
 .service-grid label{margin-top:0}
@@ -42,8 +33,6 @@ button{border:0;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:b
 .button-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .total-box{background:var(--navy);color:white;padding:16px;border-radius:10px;text-align:right;margin-top:14px}
 .total-box small{color:#b9eaff}.total-box strong{display:block;color:white;font-size:25px;margin-top:5px}
-.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:48px;padding:0 5px}
-.signature{border-top:1px solid #25374d;padding-top:8px;text-align:center;font-size:12px;line-height:1.6}
 .history-item{border:1px solid #dce6f0;border-radius:8px;padding:11px;margin-bottom:9px}
 .history-item strong{color:var(--navy)}.history-item small,.hint{color:#64748b;font-size:11px}
 .editor-hint{background:#eaf6ff;border-left:4px solid var(--blue);padding:10px;border-radius:6px;font-size:12px;color:#23415e;margin-bottom:12px}
@@ -52,8 +41,11 @@ button{border:0;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:b
 .preview-logo{display:block;max-width:150px;max-height:85px;object-fit:contain;margin:0 auto 10px}
 .preview-banner{background:linear-gradient(120deg,#061a36,#087cf0);color:white;text-align:center;padding:15px;border-radius:8px;margin:12px 0}
 .preview-banner h3{margin:0;font-size:19px;letter-spacing:1px}.preview-banner p{margin:6px 0 0;color:#d5f3ff;font-size:11px}
-.preview-company{text-align:center;font-size:11px;line-height:1.6;color:#50647c}
-.preview-company h2{border:0;margin:0;color:var(--navy);font-size:18px}
+.preview-company{text-align:center;font-size:11px;line-height:1.7;color:#50647c;padding:8px 5px 10px}
+.preview-company h2{border:0;margin:0 0 7px;color:var(--navy);font-size:18px;padding:0}
+.company-detail-line{display:flex;justify-content:center;align-items:flex-start;gap:7px;margin:3px auto;max-width:100%;overflow-wrap:anywhere}
+.detail-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 19px;width:19px;height:19px;border-radius:50%;background:#e8f7ff;color:#087cf0;font-size:12px;font-weight:bold;line-height:19px}
+.detail-text{text-align:left}
 .preview-heading{display:flex;justify-content:space-between;border-bottom:2px solid #d9efff;padding:12px 0;margin:10px 0}
 .preview-heading h2{border:0;margin:0;padding:0;font-size:21px}
 .preview-meta,.preview-customer{font-size:12px;line-height:1.7}
@@ -64,17 +56,24 @@ button{border:0;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:b
 .preview-table td.num,.preview-table th.num{text-align:right}
 .preview-total{text-align:right;background:#061a36;color:white;padding:12px;border-radius:7px;margin-top:12px}
 .preview-notes{font-size:11px;white-space:pre-wrap;margin-top:12px}
-.preview-signatures{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:55px;font-size:11px;text-align:center}
+.preview-terms{font-size:10px;line-height:1.55;margin-top:25px;padding:12px;border:1px solid #dce6f0;border-radius:7px;background:#fbfdff}
+.preview-terms h3{font-size:11px;color:var(--navy);margin:0 0 7px;letter-spacing:.4px}
+.preview-terms ol{padding-left:17px;margin:0}
+.preview-terms li{padding:2px 0}
+.preview-thanks{text-align:center;margin-top:17px;padding:13px 8px;background:#f0f8ff;border-top:2px solid var(--ice);border-radius:7px;color:var(--navy);font-size:11px;line-height:1.6}
+.preview-thanks strong{display:block;font-size:12px;color:#0759a8}
+.preview-thanks em{color:#e66a20;font-style:normal;font-weight:bold}
+.preview-signatures{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:42px;font-size:11px;text-align:center}
 .preview-signatures div{border-top:1px solid #25374d;padding-top:8px}
 .empty{color:#718096;font-size:13px}
-@media(max-width:560px){.row{grid-template-columns:1fr;gap:0}.service-grid{grid-template-columns:1fr 1fr}.service-grid .description-field{grid-column:1/-1}.button-row button{flex:1 1 100%}.invoice-paper{padding:15px;min-width:0}.preview-signatures{gap:15px}}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:0}.service-grid{grid-template-columns:1fr 1fr}.service-grid .description-field{grid-column:1/-1}.button-row button{flex:1 1 100%}.invoice-paper{padding:15px;min-width:0}.preview-signatures{gap:15px}.preview-terms{font-size:9px}}
 @page{size:A4;margin:12mm}
 @media print{
  body{background:white}.no-print,header,#editorPanel,#historyPanel{display:none!important}
  #previewPanel{display:block!important;margin:0;padding:0;box-shadow:none}
  .container{max-width:none;margin:0;padding:0}.preview-wrap{background:white;padding:0}
  .invoice-paper{max-width:none;min-height:0;margin:0;padding:0;box-shadow:none}
- .preview-banner,.preview-total,.preview-table th{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .preview-banner,.preview-total,.preview-table th,.preview-thanks{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
 </head>
@@ -119,14 +118,28 @@ button{border:0;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:b
 <div class="preview-wrap"><div class="invoice-paper" id="invoicePreview">
 <div id="previewLogoHolder"></div>
 <div class="preview-banner"><div style="font-size:25px">❄️</div><h3>AIR CONDITIONING</h3><p>INSTALLATION · REPAIR · CLEANING · GAS REFILLING · MAINTENANCE</p></div>
-<div class="preview-company"><h2>TECHVIBE COOLING SOLUTIONS</h2>142/59, Narahenpita, Kirimandala Mahawatta,<br>Colombo 5, Sri Lanka<br>Tel: 075 603 1417 / 078 770 8831<br>Email: Techvibecoolingsolutions@gmail.com</div>
+<div class="preview-company">
+<h2>TECHVIBE COOLING SOLUTIONS</h2>
+<div class="company-detail-line"><span class="detail-icon">⌖</span><span class="detail-text">142/59, Narahenpita, Kirimandala Mahawatta,<br>Colombo 5, Sri Lanka</span></div>
+<div class="company-detail-line"><span class="detail-icon">☎</span><span class="detail-text">075 603 1417 / 078 770 8831</span></div>
+<div class="company-detail-line"><span class="detail-icon">✉</span><span class="detail-text">Techvibecoolingsolutions@gmail.com</span></div>
+</div>
 <div class="preview-heading"><h2>INVOICE</h2><strong id="pNumber"></strong></div>
 <div class="preview-meta">Invoice Date: <strong id="pDate">—</strong></div>
 <div class="preview-customer"><strong>CUSTOMER DETAILS</strong><br><span id="pCustomer">Customer name</span><br><span id="pAddress"></span><br><span id="pPhone"></span><br>AC Brand / Model: <span id="pModel"></span></div>
 <table class="preview-table"><thead><tr><th>Service Description</th><th class="num">Qty</th><th class="num">Rate (LKR)</th><th class="num">Amount (LKR)</th></tr></thead><tbody id="pServices"></tbody></table>
 <div class="preview-total">TOTAL PAYMENT<br><strong id="pTotal" style="font-size:20px">LKR 0.00</strong></div>
 <div class="preview-notes"><strong>Additional Notes:</strong><br><span id="pNotes"></span></div>
-<div class="preview-signatures"><div><strong>Agil Nivedan</strong><br>Founder & Owner<br>TechVibe Cooling Solutions</div><div><strong>Customer Signature</strong><br>Customer / Authorized Person</div></div>
+<div class="preview-terms">
+<h3>TERMS &amp; CONDITIONS</h3>
+<ol>
+<li>Payment must be made in full by cash upon completion of the service.</li>
+<li>Any additional work or replacement of parts will be charged separately with the customer's approval.</li>
+<li>Any service-related complaints must be notified within 7 days from the date of service.</li>
+</ol>
+</div>
+<div class="preview-thanks"><strong>Thank you for choosing TECHVIBE COOLING SOLUTIONS</strong><em>Your comfort is our priority. 💙</em></div>
+<div class="preview-signatures"><div><strong>Agil Nivedan</strong><br>Founder &amp; Owner<br>TechVibe Cooling Solutions</div><div><strong>Customer Signature</strong><br>Customer / Authorized Person</div></div>
 </div></div>
 </section>
 
