@@ -13,16 +13,16 @@
   --blue:#087cf0;
   --ice:#42c5ff;
   --orange:#ff792b;
-  --white:#ffffff;
-  --muted:#64748b;
 }
 * { box-sizing:border-box; }
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
   background:#eef3f8;
   color:#172033;
 }
+
 header {
   background:linear-gradient(120deg,#061a36,#0b376b);
   color:white;
@@ -31,11 +31,13 @@ header {
 }
 header h1 { margin:0; font-size:23px; }
 header p { margin:7px 0 0; color:#b9eaff; font-size:13px; }
+
 .container {
   max-width:900px;
   margin:18px auto;
   padding:0 12px 30px;
 }
+
 .panel {
   background:white;
   padding:17px;
@@ -43,6 +45,7 @@ header p { margin:7px 0 0; color:#b9eaff; font-size:13px; }
   border-radius:13px;
   box-shadow:0 3px 14px #102c4b12;
 }
+
 h2 {
   font-size:16px;
   color:var(--navy);
@@ -50,6 +53,7 @@ h2 {
   border-bottom:2px solid #d9efff;
   padding-bottom:9px;
 }
+
 label {
   display:block;
   font-size:12px;
@@ -57,6 +61,7 @@ label {
   margin:10px 0 5px;
   color:#40516a;
 }
+
 input,textarea {
   width:100%;
   padding:11px;
@@ -66,30 +71,36 @@ input,textarea {
   background:#fff;
   color:#172033;
 }
+
 input:focus,textarea:focus {
   outline:2px solid #b7e5ff;
   border-color:var(--blue);
 }
+
 textarea { resize:vertical; min-height:65px; }
+
 .row {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
+
 .logo-area {
   text-align:center;
-  padding:10px;
+  padding:12px;
   border:1px dashed #9abbd7;
   border-radius:10px;
-  margin-bottom:12px;
+  margin-bottom:14px;
 }
+
 #logoPreview {
-  max-width:150px;
-  max-height:90px;
+  max-width:180px;
+  max-height:110px;
   object-fit:contain;
   display:none;
   margin:0 auto 10px;
 }
+
 .upload-label {
   display:inline-block;
   background:#e8f5ff;
@@ -99,7 +110,99 @@ textarea { resize:vertical; min-height:65px; }
   cursor:pointer;
   font-size:13px;
 }
+
 .upload-label input { display:none; }
+
+/* PREMIUM AC BANNER */
+.ac-banner {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(125deg,#04152e,#0b376b,#087cf0);
+  border:1px solid #42c5ff;
+  border-radius:12px;
+  padding:22px 12px;
+  text-align:center;
+  color:white;
+  margin:15px 0 20px;
+  box-shadow:0 5px 15px #087cf025;
+}
+
+.ac-banner:before {
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  top:-85px;
+  left:-35px;
+}
+
+.ac-banner:after {
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  bottom:-75px;
+  right:-20px;
+}
+
+.ac-icon {
+  font-size:34px;
+  margin-bottom:7px;
+}
+
+.ac-banner h2 {
+  border:0;
+  padding:0;
+  margin:0;
+  color:white;
+  font-size:22px;
+  letter-spacing:2px;
+}
+
+.ac-banner .line {
+  height:2px;
+  width:65px;
+  background:var(--orange);
+  margin:10px auto;
+}
+
+.ac-banner .services {
+  color:#c7efff;
+  font-size:12px;
+  font-weight:bold;
+  line-height:1.9;
+  letter-spacing:.5px;
+}
+
+.ac-banner .tagline {
+  color:#ffb27f;
+  font-size:11px;
+  margin-top:9px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+/* COMPANY DETAILS */
+.company-details {
+  text-align:center;
+  line-height:1.7;
+  font-size:12px;
+  color:#50647c;
+  padding:0 5px 10px;
+}
+
+.company-details h2 {
+  font-size:20px;
+  border:0;
+  margin:0 0 5px;
+  padding:0;
+  color:var(--navy);
+}
+
 .invoice-top {
   display:flex;
   justify-content:space-between;
@@ -107,11 +210,13 @@ textarea { resize:vertical; min-height:65px; }
   align-items:center;
   flex-wrap:wrap;
 }
+
 .invoice-number {
   color:var(--blue);
   font-weight:bold;
   font-size:15px;
 }
+
 .service-row {
   border:1px solid #dce6f0;
   border-radius:9px;
@@ -119,12 +224,15 @@ textarea { resize:vertical; min-height:65px; }
   margin-bottom:10px;
   background:#fbfdff;
 }
+
 .service-grid {
   display:grid;
   grid-template-columns:2fr 1fr 1fr;
   gap:8px;
 }
+
 .service-grid label { margin-top:0; }
+
 .remove-btn {
   background:#ffe9e9;
   color:#bd2020;
@@ -134,6 +242,7 @@ textarea { resize:vertical; min-height:65px; }
   margin-top:9px;
   cursor:pointer;
 }
+
 button {
   border:0;
   border-radius:8px;
@@ -142,19 +251,24 @@ button {
   font-weight:bold;
   cursor:pointer;
 }
+
 .add-btn { background:#e5f4ff; color:#0759a8; }
+
 .primary-btn {
   background:linear-gradient(120deg,#087cf0,#0756a8);
   color:white;
 }
+
 .dark-btn { background:var(--navy); color:white; }
 .orange-btn { background:var(--orange); color:white; }
+
 .button-row {
   display:flex;
   flex-wrap:wrap;
   gap:9px;
   margin-top:12px;
 }
+
 .total-box {
   background:var(--navy);
   color:white;
@@ -163,84 +277,99 @@ button {
   text-align:right;
   margin-top:15px;
 }
+
 .total-box small { color:#b9eaff; }
+
 .total-box strong {
   display:block;
   color:#fff;
   font-size:27px;
   margin-top:5px;
 }
-.banner {
-  background:linear-gradient(110deg,#061a36,#087cf0);
-  border-radius:10px;
-  padding:17px;
-  color:white;
-  text-align:center;
-  margin:15px 0;
-}
-.banner strong { color:#aee8ff; letter-spacing:2px; }
-.banner p { margin:7px 0 0; font-size:12px; }
-.seal {
-  border:2px solid #0c477e;
-  color:#0c477e;
-  border-radius:50%;
-  width:112px;
-  height:112px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  font-size:9px;
-  font-weight:bold;
-  line-height:1.5;
-  margin:auto;
-}
+
+/* SIGNATURES - NO COMPANY SEAL */
 .signature-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:25px;
-  margin-top:35px;
+  gap:30px;
+  margin-top:55px;
+  padding:0 5px;
 }
+
 .signature {
   border-top:1px solid #25374d;
-  padding-top:8px;
+  padding-top:9px;
   text-align:center;
   font-size:12px;
+  line-height:1.6;
 }
+
+.signature strong {
+  color:var(--navy);
+}
+
 .history-item {
   border:1px solid #dce6f0;
   border-radius:8px;
   padding:12px;
   margin-bottom:9px;
 }
+
 .history-item strong { color:var(--navy); }
-.history-item small { color:var(--muted); }
-.history-item button { margin-top:8px; margin-right:5px; }
+.history-item small { color:#64748b; }
+
+.history-item button {
+  margin-top:8px;
+  margin-right:5px;
+}
+
 .empty { color:#718096; font-size:13px; }
 
 @media(max-width:520px) {
-  .row { grid-template-columns:1fr; gap:0; }
-  .service-grid { grid-template-columns:1fr 1fr; }
-  .service-grid .description-field { grid-column:1/-1; }
-  .button-row button { flex:1 1 100%; }
+  .row {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .service-grid {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .service-grid .description-field {
+    grid-column:1/-1;
+  }
+
+  .button-row button {
+    flex:1 1 100%;
+  }
 }
 
-/* A4 PDF / PRINT */
+/* A4 PDF */
 @page {
   size:A4;
   margin:12mm;
 }
+
 @media print {
   body { background:white; }
-  header, .no-print, #historyPanel { display:none !important; }
-  .container { max-width:none; margin:0; padding:0; }
+
+  header,.no-print,#historyPanel {
+    display:none !important;
+  }
+
+  .container {
+    max-width:none;
+    margin:0;
+    padding:0;
+  }
+
   .panel {
     box-shadow:none;
     border-radius:0;
     padding:0;
     margin:0;
   }
+
   input,textarea {
     border:0 !important;
     padding:2px 0;
@@ -248,8 +377,9 @@ button {
     color:#111 !important;
     appearance:none;
   }
-  input[type="file"] { display:none; }
+
   .upload-label { display:none; }
+
   .service-row {
     border:0;
     border-bottom:1px solid #ddd;
@@ -257,18 +387,20 @@ button {
     margin:0;
     break-inside:avoid;
   }
-  .remove-btn { display:none; }
-  .add-btn { display:none; }
+
+  .remove-btn,.add-btn { display:none; }
+
   .total-box {
     background:#061a36 !important;
     print-color-adjust:exact;
     -webkit-print-color-adjust:exact;
   }
-  .banner {
+
+  .ac-banner {
     print-color-adjust:exact;
     -webkit-print-color-adjust:exact;
   }
-  .panel h2 { margin-top:12px; }
+
   .signature-grid { break-inside:avoid; }
 }
 </style>
@@ -283,40 +415,52 @@ button {
 
 <div class="container">
 
+  <!-- LOGO -->
   <section class="panel">
+
     <div class="logo-area">
-      <img id="logoPreview" alt="TechVibe Original Logo">
+      <img id="logoPreview" alt="Original TechVibe Logo">
+
       <label class="upload-label">
         Upload Original TechVibe Logo
         <input type="file" id="logoInput" accept="image/*">
       </label>
+
       <p style="font-size:11px;color:#64748b">
         Select your original company logo from your phone
       </p>
     </div>
 
-    <div style="text-align:center">
-      <h2 style="border:0;margin:0;font-size:22px">
-        TECHVIBE COOLING SOLUTIONS
-      </h2>
-      <p style="font-size:12px;color:#50647c;line-height:1.7">
-        142/59, Narahenpita, Kirimandala Mahawatta,<br>
-        Colombo 5, Sri Lanka<br>
-        Tel: 075 603 1417 / 078 770 8831<br>
-        Email: Techvibecoolingsolutions@gmail.com
-      </p>
+    <!-- AC BANNER BETWEEN LOGO AND ADDRESS -->
+    <div class="ac-banner">
+      <div class="ac-icon">❄️</div>
+      <h2>AIR CONDITIONING</h2>
+      <div class="line"></div>
+
+      <div class="services">
+        INSTALLATION · REPAIR · CLEANING<br>
+        GAS REFILLING · MAINTENANCE
+      </div>
+
+      <div class="tagline">
+        PROFESSIONAL COOLING SOLUTIONS
+      </div>
     </div>
 
-    <div class="banner">
-      <strong>AIR CONDITIONING</strong>
-      <p>INSTALLATION · REPAIR · CLEANING · GAS REFILLING · MAINTENANCE</p>
+    <!-- COMPANY ADDRESS -->
+    <div class="company-details">
+      <h2>TECHVIBE COOLING SOLUTIONS</h2>
+
+      142/59, Narahenpita, Kirimandala Mahawatta,<br>
+      Colombo 5, Sri Lanka<br>
+
+      Tel: 075 603 1417 / 078 770 8831<br>
+      Email: Techvibecoolingsolutions@gmail.com
     </div>
 
     <div class="invoice-top">
       <h2 style="border:0;margin:0">INVOICE</h2>
-      <div class="invoice-number">
-        <div id="invoiceNumberDisplay"></div>
-      </div>
+      <div class="invoice-number" id="invoiceNumberDisplay"></div>
     </div>
 
     <div class="row">
@@ -324,15 +468,19 @@ button {
         <label>Invoice Number</label>
         <input id="invoiceNumber" readonly>
       </div>
+
       <div>
         <label>Invoice Date</label>
         <input type="date" id="invoiceDate">
       </div>
     </div>
+
   </section>
 
+  <!-- CUSTOMER DETAILS -->
   <section class="panel">
     <h2>Customer Details</h2>
+
     <label>Customer Name</label>
     <input id="customerName" placeholder="Enter customer name">
 
@@ -344,6 +492,7 @@ button {
         <label>Contact Number</label>
         <input id="customerPhone" type="tel" placeholder="Phone number">
       </div>
+
       <div>
         <label>AC Brand / Model</label>
         <input id="acModel" placeholder="Brand / Model">
@@ -351,8 +500,10 @@ button {
     </div>
   </section>
 
+  <!-- SERVICES -->
   <section class="panel">
     <h2>Services & Charges</h2>
+
     <div id="serviceList"></div>
 
     <button type="button" class="add-btn no-print" onclick="addService()">
@@ -368,53 +519,51 @@ button {
     <textarea id="notes" placeholder="Additional service details or notes"></textarea>
   </section>
 
+  <!-- SIGNATURES ONLY - NO SEAL -->
   <section class="panel">
-    <h2>Authorized Details</h2>
-
-    <div class="row">
-      <div>
-        <label>Prepared By</label>
-        <input value="Agil Nivedan" readonly>
-        <p style="font-size:11px;color:#53657a">
-          FOUNDER & OWNER
-        </p>
-      </div>
-      <div>
-        <label>Company Seal</label>
-        <div class="seal">
-          TECHVIBE<br>
-          COOLING SOLUTIONS<br>
-          AIR CONDITIONING<br>
-          COLOMBO 05 · SRI LANKA
-        </div>
-      </div>
-    </div>
+    <h2>Authorized Signatures</h2>
 
     <div class="signature-grid">
       <div class="signature">
-        Agil Nivedan<br>
-        Founder & Owner
+        <strong>Agil Nivedan</strong><br>
+        Founder & Owner<br>
+        TechVibe Cooling Solutions
       </div>
+
       <div class="signature">
-        Customer / Authorized Signature
+        <strong>Customer Signature</strong><br>
+        Customer / Authorized Person
       </div>
     </div>
   </section>
 
+  <!-- ACTIONS -->
   <section class="panel no-print">
     <h2>Invoice Actions</h2>
+
     <div class="button-row">
-      <button class="primary-btn" onclick="saveInvoice()">Save Invoice</button>
-      <button class="dark-btn" onclick="printInvoice()">Download A4 PDF</button>
-      <button class="orange-btn" onclick="newInvoice()">New Invoice</button>
+      <button class="primary-btn" onclick="saveInvoice()">
+        Save Invoice
+      </button>
+
+      <button class="dark-btn" onclick="printInvoice()">
+        Download A4 PDF
+      </button>
+
+      <button class="orange-btn" onclick="newInvoice()">
+        New Invoice
+      </button>
     </div>
+
     <p style="font-size:11px;color:#64748b">
-      PDF tip: Choose “Save as PDF” in your phone's print screen.
+      PDF: Select Save as PDF in your phone's print screen.
     </p>
   </section>
 
+  <!-- HISTORY -->
   <section class="panel no-print" id="historyPanel">
     <h2>Invoice History</h2>
+
     <div id="historyList">
       <p class="empty">No saved invoices yet.</p>
     </div>
@@ -425,7 +574,10 @@ button {
 <script>
 let serviceCount = 0;
 let currentLogo = "";
-let invoiceSequence = Number(localStorage.getItem("tv_invoice_sequence") || 1);
+
+let invoiceSequence = Number(
+  localStorage.getItem("tv_invoice_sequence") || 1
+);
 
 function makeInvoiceNumber() {
   return "TV-" + new Date().getFullYear() + "-" +
@@ -434,84 +586,94 @@ function makeInvoiceNumber() {
 
 function setInvoiceNumber() {
   const number = makeInvoiceNumber();
+
   document.getElementById("invoiceNumber").value = number;
   document.getElementById("invoiceNumberDisplay").textContent = number;
 }
 
 function setToday() {
   const now = new Date();
-  const localDate = new Date(now.getTime() - now.getTimezoneOffset()*60000);
+  const localDate = new Date(
+    now.getTime() - now.getTimezoneOffset() * 60000
+  );
+
   document.getElementById("invoiceDate").value =
     localDate.toISOString().slice(0,10);
 }
 
-function addService(description="", quantity=1, rate="") {
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function addService(description="",quantity=1,rate="") {
   serviceCount++;
+
   const id = serviceCount;
   const div = document.createElement("div");
+
   div.className = "service-row";
   div.dataset.id = id;
 
   div.innerHTML = `
     <div class="service-grid">
+
       <div class="description-field">
         <label>Service Description</label>
         <input class="service-description"
           placeholder="AC Repair / Cleaning / Installation"
           value="${escapeHTML(description)}">
       </div>
+
       <div>
         <label>Quantity</label>
-        <input class="service-quantity" type="number"
-          min="0" step="1" value="${quantity}">
+        <input class="service-quantity"
+          type="number" min="0" step="1"
+          value="${quantity}">
       </div>
+
       <div>
         <label>Rate (LKR)</label>
-        <input class="service-rate" type="number"
-          min="0" step="0.01" placeholder="0.00" value="${rate}">
+        <input class="service-rate"
+          type="number" min="0" step="0.01"
+          placeholder="0.00" value="${rate}">
       </div>
+
     </div>
+
     <div style="text-align:right;margin-top:8px">
       <strong class="line-total">LKR 0.00</strong>
     </div>
-    <button type="button" class="remove-btn no-print"
-      onclick="removeService(${id})">Remove</button>
+
+    <button type="button"
+      class="remove-btn no-print"
+      onclick="removeService(${id})">
+      Remove
+    </button>
   `;
 
   document.getElementById("serviceList").appendChild(div);
 
   div.querySelectorAll("input").forEach(input => {
-    input.addEventListener("input", calculateTotal);
+    input.addEventListener("input",calculateTotal);
   });
-  calculateTotal();
-}
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#039;"
-  })[char]);
+  calculateTotal();
 }
 
 function removeService(id) {
-  const row = document.querySelector('.service-row[data-id="' + id + '"]');
+  const row = document.querySelector(
+    '.service-row[data-id="' + id + '"]'
+  );
+
   if (row) row.remove();
+
   calculateTotal();
-}
-
-function calculateTotal() {
-  let total = 0;
-
-  document.querySelectorAll(".service-row").forEach(row => {
-    const qty = Number(row.querySelector(".service-quantity").value) || 0;
-    const rate = Number(row.querySelector(".service-rate").value) || 0;
-    const amount = qty * rate;
-    total += amount;
-    row.querySelector(".line-total").textContent = money(amount);
-  });
-
-  document.getElementById("totalDisplay").textContent = money(total);
-  return total;
 }
 
 function money(value) {
@@ -521,8 +683,35 @@ function money(value) {
   });
 }
 
+function calculateTotal() {
+  let total = 0;
+
+  document.querySelectorAll(".service-row").forEach(row => {
+    const qty = Number(
+      row.querySelector(".service-quantity").value
+    ) || 0;
+
+    const rate = Number(
+      row.querySelector(".service-rate").value
+    ) || 0;
+
+    const amount = qty * rate;
+
+    total += amount;
+
+    row.querySelector(".line-total").textContent =
+      money(amount);
+  });
+
+  document.getElementById("totalDisplay").textContent =
+    money(total);
+
+  return total;
+}
+
 function getInvoiceData() {
   const services = [];
+
   document.querySelectorAll(".service-row").forEach(row => {
     services.push({
       description:row.querySelector(".service-description").value,
@@ -553,13 +742,25 @@ function saveInvoice() {
     return;
   }
 
-  let history = JSON.parse(localStorage.getItem("tv_invoice_history") || "[]");
-  const existing = history.findIndex(item => item.number === data.number);
+  let history = JSON.parse(
+    localStorage.getItem("tv_invoice_history") || "[]"
+  );
 
-  if (existing >= 0) history[existing] = data;
-  else history.unshift(data);
+  const existing = history.findIndex(
+    item => item.number === data.number
+  );
 
-  localStorage.setItem("tv_invoice_history", JSON.stringify(history));
+  if (existing >= 0) {
+    history[existing] = data;
+  } else {
+    history.unshift(data);
+  }
+
+  localStorage.setItem(
+    "tv_invoice_history",
+    JSON.stringify(history)
+  );
+
   alert("Invoice saved successfully!");
   showHistory();
 }
@@ -570,16 +771,23 @@ function printInvoice() {
 }
 
 function newInvoice() {
-  if (!confirm("Start a new invoice? Save your current invoice first if needed.")) return;
+  if (!confirm(
+    "Start a new invoice? Save your current invoice first if needed."
+  )) return;
 
   invoiceSequence++;
-  localStorage.setItem("tv_invoice_sequence", invoiceSequence);
+
+  localStorage.setItem(
+    "tv_invoice_sequence",
+    invoiceSequence
+  );
 
   document.getElementById("customerName").value = "";
   document.getElementById("customerAddress").value = "";
   document.getElementById("customerPhone").value = "";
   document.getElementById("acModel").value = "";
   document.getElementById("notes").value = "";
+
   document.getElementById("serviceList").innerHTML = "";
 
   setInvoiceNumber();
@@ -588,15 +796,20 @@ function newInvoice() {
 }
 
 function showHistory() {
-  const history = JSON.parse(localStorage.getItem("tv_invoice_history") || "[]");
+  const history = JSON.parse(
+    localStorage.getItem("tv_invoice_history") || "[]"
+  );
+
   const list = document.getElementById("historyList");
 
   if (!history.length) {
-    list.innerHTML = '<p class="empty">No saved invoices yet.</p>';
+    list.innerHTML =
+      '<p class="empty">No saved invoices yet.</p>';
     return;
   }
 
   list.innerHTML = "";
+
   history.forEach((item,index) => {
     const div = document.createElement("div");
     div.className = "history-item";
@@ -606,7 +819,10 @@ function showHistory() {
 
     const detail = document.createElement("div");
     const small = document.createElement("small");
-    small.textContent = (item.date || "") + " · " + money(item.total);
+
+    small.textContent =
+      (item.date || "") + " · " + money(item.total);
+
     detail.appendChild(small);
 
     const load = document.createElement("button");
@@ -625,13 +841,18 @@ function showHistory() {
 }
 
 function loadInvoice(index) {
-  const history = JSON.parse(localStorage.getItem("tv_invoice_history") || "[]");
+  const history = JSON.parse(
+    localStorage.getItem("tv_invoice_history") || "[]"
+  );
+
   const item = history[index];
+
   if (!item) return;
 
   document.getElementById("invoiceNumber").value = item.number;
   document.getElementById("invoiceNumberDisplay").textContent = item.number;
   document.getElementById("invoiceDate").value = item.date || "";
+
   document.getElementById("customerName").value = item.customer || "";
   document.getElementById("customerAddress").value = item.address || "";
   document.getElementById("customerPhone").value = item.phone || "";
@@ -639,10 +860,18 @@ function loadInvoice(index) {
   document.getElementById("notes").value = item.notes || "";
 
   document.getElementById("serviceList").innerHTML = "";
+
   (item.services || []).forEach(service => {
-    addService(service.description,service.quantity,service.rate);
+    addService(
+      service.description,
+      service.quantity,
+      service.rate
+    );
   });
-  if (!item.services || !item.services.length) addService();
+
+  if (!item.services || !item.services.length) {
+    addService();
+  }
 
   currentLogo = item.logo || "";
   updateLogoPreview();
@@ -653,14 +882,24 @@ function loadInvoice(index) {
 
 function deleteInvoice(index) {
   if (!confirm("Delete this saved invoice?")) return;
-  let history = JSON.parse(localStorage.getItem("tv_invoice_history") || "[]");
+
+  let history = JSON.parse(
+    localStorage.getItem("tv_invoice_history") || "[]"
+  );
+
   history.splice(index,1);
-  localStorage.setItem("tv_invoice_history",JSON.stringify(history));
+
+  localStorage.setItem(
+    "tv_invoice_history",
+    JSON.stringify(history)
+  );
+
   showHistory();
 }
 
 function updateLogoPreview() {
   const preview = document.getElementById("logoPreview");
+
   if (currentLogo) {
     preview.src = currentLogo;
     preview.style.display = "block";
@@ -670,24 +909,30 @@ function updateLogoPreview() {
   }
 }
 
-document.getElementById("logoInput").addEventListener("change", function(event) {
-  const file = event.target.files[0];
-  if (!file) return;
+document.getElementById("logoInput").addEventListener(
+  "change",
+  function(event) {
+    const file = event.target.files[0];
 
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    currentLogo = e.target.result;
-    updateLogoPreview();
-  };
-  reader.readAsDataURL(file);
-});
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      currentLogo = e.target.result;
+      updateLogoPreview();
+    };
+
+    reader.readAsDataURL(file);
+  }
+);
 
 setInvoiceNumber();
 setToday();
 addService();
 showHistory();
+
 </script>
 
 </body>
 </html>
-
