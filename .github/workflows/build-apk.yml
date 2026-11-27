@@ -1,4 +1,3 @@
-
 name: Build TechVibe Invoice APK
 
 on:
@@ -97,8 +96,8 @@ jobs:
                   applicationId 'com.techvibe.invoice'
                   minSdk 23
                   targetSdk 35
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode 2
+                  versionName '1.1'
               }
           }
           EOF
@@ -143,14 +142,46 @@ jobs:
           import android.webkit.WebChromeClient;
           import android.webkit.WebViewClient;
           import android.webkit.ValueCallback;
+          import android.webkit.JavascriptInterface;
           import android.content.Intent;
           import android.net.Uri;
+          import android.print.PrintAttributes;
+          import android.print.PrintDocumentAdapter;
+          import android.print.PrintManager;
+          import android.content.Context;
 
           public class MainActivity extends Activity {
 
               private WebView webView;
               private ValueCallback<Uri[]> fileCallback;
               private static final int FILE_REQUEST = 100;
+
+              private class PrintBridge {
+                  @JavascriptInterface
+                  public void print() {
+                      runOnUiThread(() -> {
+                          if (webView == null) return;
+                          PrintManager printManager =
+                              (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                          if (printManager == null) return;
+
+                          PrintDocumentAdapter adapter =
+                              webView.createPrintDocumentAdapter("TechVibe-Invoice");
+
+                          PrintAttributes attributes = new PrintAttributes.Builder()
+                              .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                              .setColorMode(PrintAttributes.COLOR_MODE_COLOR)
+                              .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                              .build();
+
+                          printManager.print(
+                              "TechVibe Invoice",
+                              adapter,
+                              attributes
+                          );
+                      });
+                  }
+              }
 
               @Override
               public void onCreate(Bundle savedInstanceState) {
@@ -165,6 +196,7 @@ jobs:
                   settings.setAllowFileAccess(true);
                   settings.setAllowContentAccess(true);
 
+                  webView.addJavascriptInterface(new PrintBridge(), "AndroidPrint");
                   webView.setWebViewClient(new WebViewClient());
 
                   webView.setWebChromeClient(new WebChromeClient() {
