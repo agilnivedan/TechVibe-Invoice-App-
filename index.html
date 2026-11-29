@@ -1,698 +1,99 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#061a36">
-<title>TechVibe Invoice Editor</title>
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><title>TechVibe Invoice Editor</title>
 <style>
-:root{
- --navy:#061a36;
- --blue:#087cf0;
- --ice:#eaf5fc;
- --orange:#ff792b;
- --border:#d5e1eb;
- --text:#172033;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f8;color:var(--text)}
-header{background:var(--navy);color:white;text-align:center;padding:17px 12px}
-header h1{margin:0;font-size:21px}
-header p{margin:6px 0 0;color:#c8e8ff;font-size:12px}
-.container{max-width:1000px;margin:16px auto;padding:0 12px 30px}
-.panel{background:white;padding:16px;margin-bottom:14px;border-radius:10px;box-shadow:0 2px 10px #102c4b12}
-h2{font-size:16px;color:var(--navy);margin:0 0 13px;padding-bottom:8px;border-bottom:2px solid var(--ice)}
-label{display:block;font-size:12px;font-weight:bold;margin:10px 0 5px;color:#40516a}
-input,textarea,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;font-size:14px;background:white;color:var(--text)}
-input:focus,textarea:focus,select:focus{outline:2px solid #b7e5ff;border-color:var(--blue)}
-textarea{resize:vertical;min-height:55px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.editor-hint{background:var(--ice);border-left:4px solid var(--blue);padding:10px;border-radius:5px;font-size:12px;margin-bottom:12px;color:#23415e}
-.logo-area{text-align:center;padding:12px;border:1px dashed #9abbd7;border-radius:8px;margin-bottom:14px}
-#logoPreview{max-width:160px;max-height:90px;object-fit:contain;display:none;margin:0 auto 10px}
-.upload-label{display:inline-block;background:var(--ice);color:#0759a8;padding:10px 14px;border-radius:6px;cursor:pointer;position:relative}
-.upload-label input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.hint,.empty{color:#64748b;font-size:11px}
-button{border:0;border-radius:6px;padding:11px 14px;font-size:13px;font-weight:bold;cursor:pointer}
-button:focus-visible{outline:3px solid #8bd8ff}
-.add-btn{background:var(--ice);color:#0759a8}
-.primary-btn{background:var(--blue);color:white}
-.dark-btn{background:var(--navy);color:white}
-.orange-btn{background:var(--orange);color:white}
-.remove-btn{background:#ffe9e9;color:#bd2020}
-.button-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.service-row{border:1px solid var(--border);border-radius:7px;padding:12px;margin-bottom:10px;background:#fbfdff}
-.service-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
-.service-grid label{margin-top:0}
-.total-box{background:var(--navy);color:white;padding:14px;border-radius:7px;text-align:right;margin-top:14px}
-.total-box strong{display:block;font-size:23px;margin-top:5px}
-.history-item{border:1px solid var(--border);border-radius:7px;padding:11px;margin-bottom:9px}
-.history-item strong{color:var(--navy)}
-.history-item small{display:block;color:#64748b;margin:5px 0}
-.invoice-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.preview-wrap{background:#dfe7ef;padding:12px;border-radius:8px;overflow:auto}
-.invoice-paper{background:white;color:#172033;width:100%;max-width:760px;min-height:900px;margin:0 auto;padding:28px;box-shadow:0 2px 12px #102c4b20}
-.preview-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px;border:2px solid var(--navy);border-radius:9px}
-.preview-logo{width:120px;max-height:85px;object-fit:contain}
-.company-info{text-align:right;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
-.company-info h2{border:0;padding:0;margin:0 0 4px;font-size:17px;color:var(--navy)}
-.preview-divider{height:4px;background:var(--navy);margin:12px 0 0;border-radius:2px}
-.preview-title{text-align:center;margin:17px 0}
-.preview-title h2{display:inline-block;border:0;padding:0 28px 6px;font-size:23px;color:var(--navy);border-bottom:2px solid var(--orange);letter-spacing:1px}
-.preview-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
-.info-card{border:1px solid #a9bfd1;border-radius:8px;padding:12px;background:#fbfdff;font-size:10px;line-height:1.8;overflow-wrap:anywhere}
-.info-card h3{margin:0 0 8px;color:var(--navy);font-size:12px;border-bottom:1px solid var(--border);padding-bottom:5px}
-.info-line{display:grid;grid-template-columns:105px 1fr;gap:4px}
-.info-line b{color:#243b55}
-.preview-table{width:100%;border-collapse:collapse;font-size:10px;margin-top:16px}
-.preview-table th{background:var(--navy);color:white;padding:9px 6px;text-align:left}
-.preview-table td{border:1px solid #cbd6e0;padding:9px 6px;overflow-wrap:anywhere}
-.preview-table tbody tr:nth-child(even){background:#f4f9fd}
-.preview-table .num{text-align:right;white-space:nowrap}
-.preview-table .center{text-align:center}
-.payment-summary{width:100%;max-width:340px;margin:14px 0 0 auto;font-size:11px}
-.summary-row{display:flex;justify-content:space-between;padding:6px 8px;border-bottom:1px solid var(--border);gap:10px}
-.summary-total{background:var(--navy);color:white;border-top:3px solid var(--orange);padding:11px 9px;font-size:14px;font-weight:bold}
-.summary-balance{background:var(--ice);color:var(--navy);font-weight:bold}
-.preview-notes{font-size:10px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.preview-terms{font-size:9px;line-height:1.55;margin-top:20px;padding:11px;border:1px solid var(--border);border-radius:6px;background:#fbfdff}
-.preview-terms h3{font-size:11px;color:var(--navy);margin:0 0 7px}
-.preview-terms ol{padding-left:17px;margin:0}
-.preview-terms li{padding:2px 0}
-.payment-method{font-size:10px;margin-top:12px}
-.preview-signatures{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:45px;font-size:10px;text-align:center}
-.signature-line{border-top:1px solid var(--navy);padding-top:8px;min-height:45px;line-height:1.6}
-.preview-footer{text-align:center;margin-top:22px;padding:10px;background:var(--ice);border-top:2px solid var(--blue);color:var(--navy);font-size:10px;line-height:1.6}
-.preview-footer strong{display:block;font-size:11px}
-@media(max-width:560px){
- .row{grid-template-columns:1fr;gap:0}
- .service-grid{grid-template-columns:1fr 1fr}
- .service-grid .description-field{grid-column:1/-1}
- .button-row button{flex:1 1 100%}
- .invoice-paper{padding:12px;min-width:0}
- .preview-header{gap:8px;padding:8px}
- .preview-logo{width:85px;max-height:65px}
- .company-info{font-size:8px}
- .company-info h2{font-size:12px}
- .preview-info-grid{gap:7px}
- .info-card{padding:7px;font-size:9px}
- .info-line{grid-template-columns:75px 1fr}
- .preview-table{font-size:8px}
- .preview-table th,.preview-table td{padding:5px 3px}
- .preview-signatures{gap:12px}
- .payment-summary{max-width:100%}
-}
-@page{size:A4;margin:10mm}
-@media print{
- body{background:white}
- header,#editorPanel,#historyPanel,.no-print{display:none!important}
- #previewPanel{display:block!important;margin:0;padding:0;box-shadow:none}
- .container{max-width:none;margin:0;padding:0}
- .panel{padding:0;margin:0;box-shadow:none}
- .preview-wrap{background:white;padding:0;overflow:visible}
- .invoice-paper{max-width:none;width:100%;min-height:0;margin:0;padding:0;box-shadow:none}
- .preview-header{padding:8px}
- .preview-logo{width:105px;max-height:75px}
- .company-info{font-size:9px}
- .company-info h2{font-size:15px}
- .preview-title{margin:12px 0}
- .preview-title h2{font-size:20px}
- .info-card{padding:9px;font-size:9px;line-height:1.6}
- .info-card h3{font-size:10px}
- .preview-table{font-size:9px;margin-top:12px}
- .preview-table th,.preview-table td{padding:7px 5px}
- .payment-summary{font-size:10px}
- .summary-row{padding:5px 7px}
- .summary-total{padding:9px}
- .preview-terms{font-size:8px;margin-top:14px;padding:8px}
- .preview-signatures{margin-top:32px;font-size:9px}
- .preview-footer{margin-top:15px;padding:8px}
- .preview-header,.preview-table th,.summary-total,.summary-balance,.preview-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-</style>
-</head>
+:root{--n:#07336b;--b:#1676c5;--i:#eaf6ff;--o:#ff8b2b;--l:#bfd7ea;--t:#172b43}
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:var(--t);font-family:Arial,sans-serif}
+header{text-align:center;background:#fff;padding:14px;border-bottom:2px solid var(--i)}header h1{font-size:20px;color:var(--n);margin:0}header p{font-size:12px;color:#60758a;margin:5px}
+.wrap{max-width:1050px;margin:16px auto;padding:0 12px 30px}.panel{background:#fff;border:1px solid #e1eaf2;border-radius:11px;padding:15px;margin-bottom:14px}
+h2{font-size:16px;color:var(--n);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--l)}
+h3{font-size:13px;color:var(--n);margin:17px 0 8px}label{display:block;font-size:12px;font-weight:bold;color:#40566e;margin:9px 0 5px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #c7d9e8;border-radius:7px;background:#fff;color:var(--t);font-size:14px}
+textarea{min-height:58px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #c7e8ff;border-color:var(--b)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hint{font-size:11px;color:#65788b}.tip{background:var(--i);border-left:3px solid var(--b);padding:9px;font-size:12px;margin-bottom:12px}
+.logoarea{display:flex;gap:15px;align-items:center;flex-wrap:wrap;border:1px dashed var(--l);padding:10px;border-radius:8px}#logoPreview{display:none;max-width:145px;max-height:70px;object-fit:contain}
+button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:pointer}.blue{background:var(--b);color:white}.navy{background:var(--n);color:white}.orange{background:var(--o);color:white}.pale{background:var(--i);color:var(--n)}.red{background:#fff0f0;color:#a51e2b}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tablewrap{overflow-x:auto}.editTable{border-collapse:collapse;width:100%;min-width:570px}.editTable th{background:var(--i);color:var(--n);padding:8px;border:1px solid var(--l);font-size:12px;text-align:left}.editTable td{border:1px solid var(--l);padding:4px}.editTable input{border:0;padding:8px}.editTable input:focus{outline:1px solid var(--b)}.lineTotal{text-align:right;font-size:12px;white-space:nowrap;padding:8px}
+.sums{max-width:400px;margin:12px 0 0 auto}.sumrow{display:grid;grid-template-columns:1fr 145px;gap:8px;align-items:center;padding:5px 7px;border-bottom:1px solid #e2edf5;font-size:13px}.sumrow input{text-align:right}.liveTotal{display:flex;justify-content:space-between;background:var(--n);color:#fff;padding:12px;border-radius:7px;margin-top:7px;font-weight:bold}
+.preview{background:#eaf0f5;padding:12px;border-radius:8px;overflow:auto}.paper{background:white;max-width:794px;min-height:1122px;margin:auto;padding:30px 32px;color:#172b43;box-shadow:0 2px 12px #102c4b18}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:2px solid var(--n);padding-bottom:11px}.plogo{max-width:145px;max-height:75px;object-fit:contain}.company{text-align:right;font-size:9px;line-height:1.6;overflow-wrap:anywhere}.company strong{display:block;font-size:15px;color:var(--n)}
+.title{text-align:center;margin:15px}.title b{font-size:23px;color:var(--n);border-bottom:2px solid var(--o);padding:0 30px 5px}
+.infogrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}.infocard{border:1px solid var(--l);border-radius:7px;overflow:hidden;font-size:9px}.infocard h3{background:var(--i);margin:0;padding:8px;font-size:10px}.infobody{padding:8px;line-height:1.75}.infoline{display:grid;grid-template-columns:94px 1fr;gap:4px;overflow-wrap:anywhere}
+.pTable{width:100%;border-collapse:collapse;font-size:9px;margin-top:12px}.pTable th{background:var(--i);color:var(--n);padding:8px 5px;border:1px solid #a9c9e3;text-align:left}.pTable td{padding:7px 5px;border:1px solid #c1d2e0;overflow-wrap:anywhere}.center{text-align:center}.right{text-align:right;white-space:nowrap}
+.pSums{max-width:330px;margin:12px 0 0 auto;font-size:10px}.pSums div{display:flex;justify-content:space-between;gap:8px;padding:5px 7px;border-bottom:1px solid #dbe7f0}.pSums .balance{background:var(--i);font-weight:bold;color:var(--n)}.pSums .grand{background:var(--n);color:white;font-weight:bold;border-top:2px solid var(--o);padding:9px}
+.notes{font-size:9px;margin-top:13px;white-space:pre-wrap;min-height:18px;overflow-wrap:anywhere}.terms{border:1px solid var(--l);border-radius:7px;padding:9px;margin-top:14px;font-size:8px;line-height:1.5}.terms b{font-size:10px;color:var(--n)}.terms ol{margin:5px 0 0;padding-left:17px}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:25px;text-align:center;margin-top:30px;font-size:9px}.sig{border-top:1px solid var(--n);padding-top:7px;line-height:1.55}
+.footer{text-align:center;background:#f0f8ff;border-top:2px solid var(--b);margin-top:16px;padding:9px;color:var(--n);font-size:9px}.footer b{display:block;font-size:10px}
+.history{border:1px solid var(--l);border-radius:7px;padding:10px;margin:8px 0;font-size:12px}.history small{display:block;color:#60758a;margin:5px 0}
+@media(max-width:600px){.grid,.infogrid{grid-template-columns:1fr}.paper{padding:14px;min-height:0}.phead{gap:7px}.plogo{max-width:90px;max-height:55px}.company{font-size:7px}.company strong{font-size:11px}.infoline{grid-template-columns:85px 1fr}.pTable{font-size:8px}.pTable th,.pTable td{padding:5px 3px}.signs{gap:12px}.actions button{flex:1 1 100%}}
+@page{size:A4;margin:9mm}@media print{body{background:#fff}header,#editor,.noPrint,#history{display:none!important}.wrap{margin:0;padding:0}.panel{border:0;padding:0;margin:0;box-shadow:none}.preview{padding:0;background:#fff;overflow:visible}.paper{max-width:none;min-height:0;padding:0;box-shadow:none}.infocard h3,.pTable th,.pSums .balance,.pSums .grand,.footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><h1>TECHVIBE INVOICE EDITOR</h1><p>TECHVIBE COOLING SOLUTIONS · AIR CONDITIONING SERVICES</p></header>
+<div class="wrap">
+<section class="panel" id="editor"><h2>Invoice Editor</h2><div class="tip">විස්තර ඇතුළත් කරන විට පහළ Invoice Preview එක ස්වයංක්‍රීයව යාවත්කාලීන වේ.</div>
+<div class="logoarea"><div><img id="logoPreview" alt="TechVibe Logo"><div class="hint" id="logoStatus">Original TechVibe Logo එක upload කරන්න.</div></div><div><label>Company Logo (PNG / JPG)</label><input type="file" id="logoInput" accept="image/png,image/jpeg"></div></div>
+<h3>Invoice Details</h3><div class="grid">
+<div><label>Invoice Number</label><input id="invoiceNo" readonly></div><div><label>Invoice Date</label><input id="invoiceDate" type="date"></div>
+<div><label>Service Date</label><input id="serviceDate" type="date"></div><div><label>Due Date</label><input id="dueDate" type="date"></div>
+<div><label>Payment Method</label><select id="payment"><option>Cash</option><option>Bank Transfer</option><option>Card</option><option>Online Payment</option><option>Other</option></select></div></div>
+<h3>Customer Details</h3><label>Customer Name</label><input id="customer" placeholder="Enter customer name">
+<label>Address</label><textarea id="address" placeholder="Customer address"></textarea>
+<div class="grid"><div><label>Telephone</label><input id="phone" type="tel" placeholder="Customer phone number"></div><div><label>AC Brand / Model</label><input id="model" placeholder="AC brand / model"></div></div>
+<h3>Service Details · 7 Lines</h3><div class="tablewrap"><table class="editTable"><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>Rate (LKR)</th><th>Total (LKR)</th></tr></thead><tbody id="editRows"></tbody></table></div>
+<h3>Payment Summary</h3><div class="grid"><div><label>Discount (LKR)</label><input id="discount" type="number" min="0" step=".01" placeholder="Enter discount"></div><div><label>Advance Paid (LKR)</label><input id="advance" type="number" min="0" step=".01" placeholder="Enter advance payment"></div></div>
+<div class="sums"><div class="sumrow"><span>Subtotal</span><b id="eSubtotal">—</b></div><div class="sumrow"><span>Total after Discount</span><b id="eTotal">—</b></div><div class="sumrow"><span>Balance Due</span><b id="eBalance">—</b></div></div>
+<label>Additional Notes</label><textarea id="notes" placeholder="Enter additional notes"></textarea>
+<div class="actions"><button class="blue" id="save" type="button">Save Invoice</button><button class="navy" id="print" type="button">Print / Save A4 PDF</button><button class="orange" id="new" type="button">New Invoice</button></div>
+<p class="hint">PDF සඳහා Print තෝරා Android / Chrome මෙනුවේ “Save as PDF” තෝරන්න.</p></section>
 
-<body>
-<header>
- <h1>TECHVIBE INVOICE EDITOR</h1>
- <p>TECHVIBE COOLING SOLUTIONS · AIR CONDITIONING SERVICES</p>
-</header>
-
-<div class="container">
-<section class="panel no-print" id="editorPanel">
-<h2>Invoice Editor</h2>
-<div class="editor-hint">මෙහි විස්තර Type කරන විට පහළ Invoice Preview එක ස්වයංක්‍රීයව Update වේ.</div>
-
-<div class="logo-area">
- <img id="logoPreview" alt="Company Logo">
- <div>
-  <label class="upload-label" for="logoInput">Upload / Replace Original Logo
-   <input type="file" id="logoInput" accept="image/*">
-  </label>
-  <button type="button" class="remove-btn" id="removeLogoBtn">Remove Logo</button>
- </div>
- <p class="hint" id="logoStatus">ඔබගේ Original TechVibe Logo එක තෝරන්න.</p>
+<section class="panel" id="previewPanel"><div class="noPrint"><h2>Live Invoice Preview</h2></div><div class="preview"><div class="paper" id="paper">
+<div class="phead"><div id="pLogo"></div><div class="company"><strong>TechVibe Cooling Solutions</strong>No. 142/59, Kirimandala Mawatha,<br>Narahenpita, Colombo 05, Sri Lanka.<br>Tel: 075 603 1417 / 078 770 8831<br>Techvibecoolingsolutions@gmail.com</div></div>
+<div class="title"><b>INVOICE</b></div>
+<div class="infogrid">
+<div class="infocard"><h3>CUSTOMER DETAILS</h3><div class="infobody"><div class="infoline"><b>Customer Name</b><span id="pCustomer">—</span></div><div class="infoline"><b>Address</b><span id="pAddress">—</span></div><div class="infoline"><b>Telephone</b><span id="pPhone">—</span></div><div class="infoline"><b>AC Brand / Model</b><span id="pModel">—</span></div></div></div>
+<div class="infocard"><h3>INVOICE DETAILS</h3><div class="infobody"><div class="infoline"><b>Invoice Date</b><span id="pDate">—</span></div><div class="infoline"><b>Service Date</b><span id="pService">—</span></div><div class="infoline"><b>Invoice No.</b><span id="pNo">—</span></div><div class="infoline"><b>Due Date</b><span id="pDue">—</span></div><div class="infoline"><b>Payment</b><span id="pPayment">Cash</span></div></div></div></div>
+<table class="pTable"><thead><tr><th style="width:7%">No.</th><th>Description</th><th style="width:10%">Qty</th><th class="right" style="width:19%">Rate (LKR)</th><th class="right" style="width:20%">Total (LKR)</th></tr></thead><tbody id="pRows"></tbody></table>
+<div class="pSums"><div><span>Subtotal (LKR)</span><b id="pSubtotal"></b></div><div><span>Discount (LKR)</span><b id="pDiscount"></b></div><div><span>Advance Paid (LKR)</span><b id="pAdvance"></b></div><div class="balance"><span>Balance Due (LKR)</span><b id="pBalance"></b></div><div class="grand"><span>TOTAL AMOUNT</span><b id="pTotal"></b></div></div>
+<div class="notes"><b>Additional Notes:</b><br><span id="pNotes"></span></div>
+<div class="terms"><b>TERMS &amp; CONDITIONS</b><ol><li>Payment must be made in full upon completion of the service.</li><li>Any additional work or replacement of parts will be charged separately with the customer's approval.</li><li>Any service-related complaints must be notified within 7 days from the date of service.</li></ol></div>
+<div class="signs"><div class="sig"><b>Agil Nivedan</b><br>Founder &amp; Owner<br>TechVibe Cooling Solutions<br>Authorized Signature</div><div class="sig"><b>Customer Signature</b><br>Customer / Authorized Person<br>Date: __________________</div></div>
+<div class="footer"><b>Thank you for choosing TECHVIBE COOLING SOLUTIONS</b>Your comfort is our priority · 075 603 1417 / 078 770 8831</div>
+</div></div></section>
+<section class="panel" id="history"><h2>Invoice History (This Device)</h2><div id="historyList"><p class="hint">No saved invoices yet.</p></div></section>
 </div>
-
-<h2>Invoice Details</h2>
-<div class="row">
- <div><label>Invoice Number</label><input id="invoiceNumber" readonly></div>
- <div><label>Invoice Date</label><input type="date" id="invoiceDate"></div>
-</div>
-<div class="row">
- <div><label>Due Date</label><input type="date" id="dueDate"></div>
- <div><label>Payment Method</label>
-  <select id="paymentMethod">
-   <option>Cash</option><option>Bank Transfer</option><option>Card</option><option>Online Payment</option><option>Other</option>
-  </select>
- </div>
-</div>
-
-<h2 style="margin-top:18px">Customer Details</h2>
-<label>Customer Name</label><input id="customerName" placeholder="Enter customer name">
-<label>Customer Address</label><textarea id="customerAddress" placeholder="Customer address"></textarea>
-<div class="row">
- <div><label>Contact Number</label><input id="customerPhone" type="tel" placeholder="Phone number"></div>
- <div><label>AC Brand / Model</label><input id="acModel" placeholder="Brand / Model"></div>
-</div>
-
-<h2 style="margin-top:18px">Services & Charges</h2>
-<div id="serviceList"></div>
-<button type="button" class="add-btn" id="addServiceBtn">+ Add Service</button>
-
-<h2 style="margin-top:20px">Payment Details</h2>
-<div class="row">
- <div><label>Discount (LKR)</label><input type="number" id="discount" min="0" step="0.01" value="0"></div>
- <div><label>Advance Paid (LKR)</label><input type="number" id="advance" min="0" step="0.01" value="0"></div>
-</div>
-<div class="total-box"><small>FINAL TOTAL PAYMENT</small><strong id="totalDisplay">LKR 0.00</strong></div>
-<p id="balanceDisplay" class="hint"></p>
-<label>Additional Notes</label><textarea id="notes" placeholder="Additional service details or notes"></textarea>
-
-<div class="button-row">
- <button type="button" class="primary-btn" id="saveBtn">Save Invoice</button>
- <button type="button" class="dark-btn" id="downloadBtn">Download A4 PDF</button>
- <button type="button" class="orange-btn" id="newBtn">New Invoice</button>
-</div>
-<p class="hint">PDF ලබාගැනීමට Android Print Screen එකේ Save as PDF තෝරන්න.</p>
-</section>
-
-<section class="panel" id="previewPanel">
-<div class="invoice-top no-print"><h2 style="border:0;margin:0">LIVE INVOICE PREVIEW</h2><span class="hint">Live Preview</span></div>
-<div class="preview-wrap"><div class="invoice-paper" id="invoicePreview">
-<div class="preview-header">
- <div id="previewLogoHolder"></div>
- <div class="company-info">
-  <h2>TechVibe Cooling Solutions</h2>
-  No. 142/59, Kirimandala Mawatha,<br>Narahenpita, Colombo 05, Sri Lanka.<br>
-  Tel: 075 603 1417 / 078 770 8831<br>Techvibecoolingsolutions@gmail.com
- </div>
-</div>
-<div class="preview-divider"></div>
-<div class="preview-title"><h2>INVOICE</h2></div>
-<div class="preview-info-grid">
- <div class="info-card"><h3>CUSTOMER DETAILS</h3>
-  <div class="info-line"><b>Customer Name</b><span id="pCustomer">—</span></div>
-  <div class="info-line"><b>Address</b><span id="pAddress">—</span></div>
-  <div class="info-line"><b>Telephone</b><span id="pPhone">—</span></div>
-  <div class="info-line"><b>AC Brand / Model</b><span id="pModel">—</span></div>
- </div>
- <div class="info-card"><h3>INVOICE DETAILS</h3>
-  <div class="info-line"><b>Invoice Date</b><span id="pDate">—</span></div>
-  <div class="info-line"><b>Invoice No</b><span id="pNumber">—</span></div>
-  <div class="info-line"><b>Due Date</b><span id="pDueDate">—</span></div>
-  <div class="info-line"><b>Payment</b><span id="pPayment">Cash</span></div>
- </div>
-</div>
-<table class="preview-table">
- <thead><tr><th style="width:7%">No.</th><th>Description</th><th class="center" style="width:9%">Qty</th><th class="num" style="width:19%">Rate (LKR)</th><th class="num" style="width:21%">Total (LKR)</th></tr></thead>
- <tbody id="pServices"></tbody>
-</table>
-<div class="payment-summary">
- <div class="summary-row"><span>Subtotal (LKR)</span><strong id="pSubtotal">0.00</strong></div>
- <div class="summary-row"><span>Discount (LKR)</span><strong id="pDiscount">0.00</strong></div>
- <div class="summary-row"><span>Advance Paid (LKR)</span><strong id="pAdvance">0.00</strong></div>
- <div class="summary-row summary-balance"><span>Balance Due (LKR)</span><strong id="pBalance">0.00</strong></div>
- <div class="summary-row summary-total"><span>TOTAL AMOUNT</span><strong id="pTotal">LKR 0.00</strong></div>
-</div>
-<div class="preview-notes"><strong>Additional Notes:</strong><br><span id="pNotes"></span></div>
-<div class="preview-terms"><h3>TERMS & CONDITIONS</h3><ol>
- <li>Payment must be made in full upon completion of the service.</li>
- <li>Any additional work or replacement of parts will be charged separately with the customer's approval.</li>
- <li>Any service-related complaints must be notified within 7 days from the date of service.</li>
-</ol></div>
-<div class="payment-method"><strong>Payment Method:</strong> <span id="pPaymentMethod">Cash</span></div>
-<div class="preview-signatures">
- <div class="signature-line"><strong>Agil Nivedan</strong><br>Founder &amp; Owner<br>TechVibe Cooling Solutions<br>Authorized Signature</div>
- <div class="signature-line"><strong>Customer Signature</strong><br>Customer / Authorized Person<br>Date: .........................</div>
-</div>
-<div class="preview-footer"><strong>Thank you for choosing TECHVIBE COOLING SOLUTIONS</strong>Your comfort is our priority.<br>075 603 1417 / 078 770 8831</div>
-</div></div>
-</section>
-
-<section class="panel no-print" id="historyPanel"><h2>Invoice History</h2><div id="historyList"><p class="empty">No saved invoices yet.</p></div></section>
-</div>
-
 <script>
 "use strict";
-
-let serviceCount=0;
-let currentLogo="";
-let logoDb=null;
-let logoDbPromise=null;
-
-const $=id=>document.getElementById(id);
-const LOGO_DB="TechVibeInvoiceDB";
-const LOGO_STORE="settings";
-const LOGO_KEY="companyLogo";
-const LOGO_LOCAL_KEY="tv_company_logo";
-const HISTORY_KEY="tv_invoice_history";
-const SEQUENCE_KEY="tv_invoice_sequence";
-
-/* SAFE STORAGE HELPERS */
-function safeStorageGet(key){
- try{return localStorage.getItem(key);}catch(error){console.warn("Storage read failed:",error);return null;}
+const $=id=>document.getElementById(id),HKEY="tv_invoice_history_final",SKEY="tv_invoice_seq_";
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(s,n){if(!s)return"";let [y,m,d]=s.split("-").map(Number),x=new Date(y,m-1,d);x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
+function dateFmt(s){if(!s)return"—";let [y,m,d]=s.split("-");return d+"-"+m+"-"+y}
+function num(v){let x=Number(v);return Number.isFinite(x)&&x>0?x:0}
+function fmt(v){return Number(v).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function history(){try{let x=JSON.parse(localStorage.getItem(HKEY)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+function nextNo(){let y=new Date().getFullYear(),max=history().reduce((a,x)=>{let m=String(x.no||"").match(/^TV-(\d{4})-(\d+)$/);return m&&+m[1]===y?Math.max(a,+m[2]):a},0),seq=1;try{seq=+(localStorage.getItem(SKEY+y)||1)}catch(e){}return"TV-"+y+"-"+String(Math.max(seq,max+1)).padStart(4,"0")}
+function bump(){let m=$("invoiceNo").value.match(/^TV-(\d{4})-(\d+)$/);if(m){let k=SKEY+m[1],v=1;try{v=+(localStorage.getItem(k)||1)}catch(e){}try{localStorage.setItem(k,String(Math.max(v,+m[2]+1)))}catch(e){}}}
+const editRows=$("editRows"),pRows=$("pRows");
+for(let i=1;i<=7;i++){let tr=document.createElement("tr");tr.innerHTML='<td class="center">'+i+'</td><td><input class="desc" aria-label="Description '+i+'" placeholder="Service description"></td><td><input class="qty" type="number" min="0" step="1" aria-label="Quantity '+i+'"></td><td><input class="rate" type="number" min="0" step=".01" aria-label="Rate '+i+'"></td><td class="lineTotal" id="line'+i+'"></td>';tr.querySelectorAll("input").forEach(x=>x.addEventListener("input",update));editRows.appendChild(tr)}
+function calc(){let rows=[...editRows.rows].map(r=>{let d=r.querySelector(".desc").value.trim(),q=r.querySelector(".qty").value,rate=r.querySelector(".rate").value,amount=num(q)*num(rate);return{d,q,rate,amount,has:!!(d||q||rate)}}),sub=rows.reduce((a,r)=>a+r.amount,0),disc=Math.min(sub,num($("discount").value)),total=Math.max(0,sub-disc),adv=Math.min(total,num($("advance").value)),bal=Math.max(0,total-adv),has=rows.some(r=>r.has)||$("discount").value!==""||$("advance").value!=="";return{rows,sub,disc,total,adv,bal,has,hasSub:rows.some(r=>r.has)}}
+function text(id,v){$(id).textContent=v||"—"}
+function update(){
+ let c=calc();c.rows.forEach((r,i)=>$("line"+(i+1)).textContent=r.has?fmt(r.amount):"");
+ $("eSubtotal").textContent=c.hasSub?fmt(c.sub):"—";$("eTotal").textContent=c.has?fmt(c.total):"—";$("eBalance").textContent=c.has?fmt(c.bal):"—";
+ text("pCustomer",$("customer").value);text("pAddress",$("address").value);text("pPhone",$("phone").value);text("pModel",$("model").value);
+ text("pDate",dateFmt($("invoiceDate").value));text("pService",dateFmt($("serviceDate").value));text("pNo",$("invoiceNo").value);text("pDue",dateFmt($("dueDate").value));text("pPayment",$("payment").value);$("pNotes").textContent=$("notes").value;
+ pRows.innerHTML="";c.rows.forEach((r,i)=>{let tr=document.createElement("tr"),vals=[i+1,r.d,r.q,r.rate?fmt(num(r.rate)):"",r.has?fmt(r.amount):""];vals.forEach((v,j)=>{let td=document.createElement("td");td.textContent=v;if(j===0||j===2)td.className="center";if(j>=3)td.className="right";tr.appendChild(td)});pRows.appendChild(tr)});
+ $("pSubtotal").textContent=c.hasSub?fmt(c.sub):"";$("pDiscount").textContent=$("discount").value!==""?fmt(c.disc):"";$("pAdvance").textContent=$("advance").value!==""?fmt(c.adv):"";$("pBalance").textContent=c.has?fmt(c.bal):"";$("pTotal").textContent=c.has?"LKR "+fmt(c.total):"";
 }
-function safeStorageSet(key,value){
- try{localStorage.setItem(key,value);return true;}catch(error){console.warn("Storage write failed:",error);return false;}
-}
-function safeStorageRemove(key){
- try{localStorage.removeItem(key);return true;}catch(error){console.warn("Storage remove failed:",error);return false;}
-}
-
-/* LOGO DATABASE */
-function openLogoDB(){
- if(logoDb)return Promise.resolve(logoDb);
- if(logoDbPromise)return logoDbPromise;
- logoDbPromise=new Promise((resolve,reject)=>{
-  if(!("indexedDB" in window)){reject(new Error("IndexedDB unavailable"));return;}
-  let request;
-  try{request=indexedDB.open(LOGO_DB,1);}catch(error){reject(error);return;}
-  request.onupgradeneeded=()=>{
-   const db=request.result;
-   if(!db.objectStoreNames.contains(LOGO_STORE))db.createObjectStore(LOGO_STORE);
-  };
-  request.onsuccess=()=>{logoDb=request.result;resolve(logoDb);};
-  request.onerror=()=>reject(request.error||new Error("Could not open logo database"));
-  request.onblocked=()=>reject(new Error("Logo database is blocked"));
- });
- return logoDbPromise;
-}
-async function saveLogoToDB(data){
- const db=await openLogoDB();
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(LOGO_STORE,"readwrite");
-  tx.objectStore(LOGO_STORE).put(data,LOGO_KEY);
-  tx.oncomplete=resolve;
-  tx.onerror=()=>reject(tx.error||new Error("Logo save failed"));
-  tx.onabort=()=>reject(tx.error||new Error("Logo save aborted"));
- });
-}
-async function readLogoFromDB(){
- const db=await openLogoDB();
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(LOGO_STORE,"readonly");
-  const req=tx.objectStore(LOGO_STORE).get(LOGO_KEY);
-  req.onsuccess=()=>resolve(req.result||"");
-  req.onerror=()=>reject(req.error||new Error("Logo read failed"));
- });
-}
-async function deleteLogoFromDB(){
- const db=await openLogoDB();
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(LOGO_STORE,"readwrite");
-  tx.objectStore(LOGO_STORE).delete(LOGO_KEY);
-  tx.oncomplete=resolve;
-  tx.onerror=()=>reject(tx.error||new Error("Logo delete failed"));
-  tx.onabort=()=>reject(tx.error||new Error("Logo delete aborted"));
- });
-}
-
-/* DATE FUNCTIONS */
-function getLocalDate(date=new Date()){
- const year=date.getFullYear();
- const month=String(date.getMonth()+1).padStart(2,"0");
- const day=String(date.getDate()).padStart(2,"0");
- return `${year}-${month}-${day}`;
-}
-function addDays(dateString,days){
- if(!dateString)return "";
- const parts=dateString.split("-").map(Number);
- if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return "";
- const date=new Date(parts[0],parts[1]-1,parts[2]);
- date.setDate(date.getDate()+days);
- return getLocalDate(date);
-}
-function setToday(){
- const today=getLocalDate();
- $("invoiceDate").value=today;
- $("dueDate").value=addDays(today,7);
- renderPreview();
-}
-function updateDueDate(){
- $("dueDate").value=addDays($("invoiceDate").value,7);
- renderPreview();
-}
-function formatDate(value){
- if(!value)return "—";
- const parts=value.split("-");
- if(parts.length!==3)return value;
- return parts[2]+"-"+parts[1]+"-"+parts[0];
-}
-
-/* INVOICE NUMBER */
-function readHistory(){
- try{
-  const value=JSON.parse(safeStorageGet(HISTORY_KEY)||"[]");
-  return Array.isArray(value)?value:[];
- }catch(error){console.warn("Invoice history could not be read:",error);return [];}
-}
-function getHighestInvoiceSequence(year=new Date().getFullYear()){
- let highest=0;
- readHistory().forEach(item=>{
-  const match=String(item.number||"").match(/^TV-(\d{4})-(\d+)$/);
-  if(match&&Number(match[1])===year)highest=Math.max(highest,Number(match[2]));
- });
- return highest;
-}
-function getStoredSequence(year=new Date().getFullYear()){
- const raw=safeStorageGet(`${SEQUENCE_KEY}_${year}`);
- const stored=Number(raw||1);
- return Number.isFinite(stored)&&stored>0?stored:1;
-}
-function setStoredSequence(year,sequence){
- return safeStorageSet(`${SEQUENCE_KEY}_${year}`,String(Math.max(1,Number(sequence)||1)));
-}
-function makeInvoiceNumber(){
- const year=new Date().getFullYear();
- const sequence=Math.max(getStoredSequence(year),getHighestInvoiceSequence(year)+1,1);
- return `TV-${year}-${String(sequence).padStart(4,"0")}`;
-}
-function setInvoiceNumber(){
- try{$("invoiceNumber").value=makeInvoiceNumber();}
- catch(error){console.warn("Invoice number generation error:",error);$("invoiceNumber").value=`TV-${new Date().getFullYear()}-0001`;}
- renderPreview();
-}
-function prepareNextSequence(){
- const year=new Date().getFullYear();
- const match=String($("invoiceNumber").value).match(/^TV-(\d{4})-(\d+)$/);
- let current=0;
- if(match&&Number(match[1])===year)current=Number(match[2]);
- const next=Math.max(getStoredSequence(year),current+1,getHighestInvoiceSequence(year)+1,1);
- setStoredSequence(year,next);
-}
-
-/* MONEY */
-function money(value){
- return Number(value||0).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
-}
-function safeNumber(value){
- const n=Number(value);
- return Number.isFinite(n)?Math.max(0,n):0;
-}
-
-/* SERVICES */
-function addService(description="",quantity=1,rate=""){
- const id=++serviceCount;
- const div=document.createElement("div");
- div.className="service-row";
- div.dataset.id=id;
- div.innerHTML=`
-  <div class="service-grid">
-   <div class="description-field"><label>Service Description</label><input class="service-description" placeholder="AC Repair / Cleaning / Installation"></div>
-   <div><label>Quantity</label><input class="service-quantity" type="number" min="0" step="1"></div>
-   <div><label>Rate (LKR)</label><input class="service-rate" type="number" min="0" step="0.01" placeholder="0.00"></div>
-  </div>
-  <div style="text-align:right;margin-top:8px"><strong class="line-total">LKR 0.00</strong></div>
-  <button type="button" class="remove-btn remove-service-btn">Remove</button>`;
- div.querySelector(".service-description").value=description;
- div.querySelector(".service-quantity").value=quantity;
- div.querySelector(".service-rate").value=rate;
- div.querySelector(".remove-service-btn").addEventListener("click",()=>{div.remove();calculateTotal();});
- div.querySelectorAll("input").forEach(input=>input.addEventListener("input",calculateTotal));
- $("serviceList").appendChild(div);
- calculateTotal();
-}
-function getServices(){
- return [...document.querySelectorAll(".service-row")].map(r=>({
-  description:r.querySelector(".service-description").value,
-  quantity:r.querySelector(".service-quantity").value,
-  rate:r.querySelector(".service-rate").value
- }));
-}
-function getSubtotal(){
- return getServices().reduce((sum,s)=>sum+safeNumber(s.quantity)*safeNumber(s.rate),0);
-}
-function getPaymentData(){
- const subtotal=getSubtotal();
- const discount=Math.min(subtotal,safeNumber($("discount").value));
- const total=Math.max(0,subtotal-discount);
- const advance=Math.min(total,safeNumber($("advance").value));
- return {subtotal,discount,total,advance,balance:Math.max(0,total-advance)};
-}
-function calculateTotal(){
- document.querySelectorAll(".service-row").forEach(r=>{
-  const q=safeNumber(r.querySelector(".service-quantity").value);
-  const rate=safeNumber(r.querySelector(".service-rate").value);
-  r.querySelector(".line-total").textContent="LKR "+money(q*rate);
- });
- const p=getPaymentData();
- $("totalDisplay").textContent="LKR "+money(p.total);
- $("balanceDisplay").textContent="Balance Due: LKR "+money(p.balance);
- renderPreview();
- return p.total;
-}
-
-/* INVOICE DATA */
-function getInvoiceData(){
- const payment=getPaymentData();
- return {
-  number:$("invoiceNumber").value,date:$("invoiceDate").value,dueDate:$("dueDate").value,
-  customer:$("customerName").value,address:$("customerAddress").value,phone:$("customerPhone").value,
-  acModel:$("acModel").value,paymentMethod:$("paymentMethod").value,
-  discount:payment.discount,advance:payment.advance,notes:$("notes").value,
-  services:getServices(),subtotal:payment.subtotal,total:payment.total,balance:payment.balance
- };
-}
-
-/* LIVE PREVIEW */
-function renderPreview(){
- if(!$("pNumber"))return;
- $("pNumber").textContent=$("invoiceNumber").value||"—";
- $("pDate").textContent=formatDate($("invoiceDate").value);
- $("pDueDate").textContent=formatDate($("dueDate").value);
- $("pCustomer").textContent=$("customerName").value||"—";
- $("pAddress").textContent=$("customerAddress").value||"—";
- $("pPhone").textContent=$("customerPhone").value||"—";
- $("pModel").textContent=$("acModel").value||"—";
- $("pNotes").textContent=$("notes").value||"";
- $("pPayment").textContent=$("paymentMethod").value;
- $("pPaymentMethod").textContent=$("paymentMethod").value;
-
- const holder=$("previewLogoHolder");
- holder.innerHTML="";
- if(currentLogo){
-  const img=document.createElement("img");
-  img.className="preview-logo";img.alt="TechVibe Original Logo";img.src=currentLogo;
-  holder.appendChild(img);
- }
- const services=getServices();
- $("pServices").innerHTML="";
- if(services.length){
-  services.forEach((s,index)=>{
-   const amount=safeNumber(s.quantity)*safeNumber(s.rate);
-   const tr=document.createElement("tr");
-   const values=[String(index+1),s.description||"—",String(s.quantity||"0"),money(safeNumber(s.rate)),money(amount)];
-   values.forEach((value,i)=>{
-    const td=document.createElement("td");td.textContent=value;
-    if(i===0||i===2)td.className="center";
-    if(i===3||i===4)td.className="num";
-    tr.appendChild(td);
-   });
-   $("pServices").appendChild(tr);
-  });
- }else{
-  const tr=document.createElement("tr");const td=document.createElement("td");
-  td.colSpan=5;td.textContent="No services added";tr.appendChild(td);$("pServices").appendChild(tr);
- }
- const p=getPaymentData();
- $("pSubtotal").textContent=money(p.subtotal);
- $("pDiscount").textContent=money(p.discount);
- $("pAdvance").textContent=money(p.advance);
- $("pBalance").textContent=money(p.balance);
- $("pTotal").textContent="LKR "+money(p.total);
-}
-
-/* SAVE INVOICE */
-function saveInvoice(){
- const data=getInvoiceData();
- if(!data.customer.trim()){alert("Please enter customer name.");$("customerName").focus();return;}
- if(!data.services.length){alert("Please add at least one service.");return;}
- const history=readHistory();
- const index=history.findIndex(x=>x.number===data.number);
- if(index>=0)history[index]=data;else history.unshift(data);
- try{
-  localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
-  const match=String(data.number).match(/^TV-(\d{4})-(\d+)$/);
-  if(match)setStoredSequence(Number(match[1]),Math.max(getStoredSequence(Number(match[1])),Number(match[2])+1));
-  alert("Invoice saved successfully!");
-  showHistory();
- }catch(error){alert("Invoice could not be saved. Device storage may be full. Please delete some old invoices and try again.");}
-}
-
-/* PDF / PRINT */
-function printInvoice(){
- calculateTotal();
- const button=$("downloadBtn");
- button.disabled=true;
- const oldText=button.textContent;
- button.textContent="Opening PDF / Print...";
- let opened=false;
- try{
-  if(window.AndroidPrint&&typeof window.AndroidPrint.print==="function"){
-   window.AndroidPrint.print();
-   opened=true;
-  }
- }catch(error){console.warn("Android print bridge failed:",error);}
- if(!opened){
-  try{window.print();opened=true;}
-  catch(error){console.error("Browser print failed:",error);alert("PDF print window could not be opened. Please open this page in Chrome and try again.");}
- }
- setTimeout(()=>{button.disabled=false;button.textContent=oldText;},1200);
-}
-
-/* NEW INVOICE */
-function newInvoice(){
- if(!confirm("Start a new invoice? Save your current invoice first if needed."))return;
- prepareNextSequence();
- ["customerName","customerAddress","customerPhone","acModel","notes"].forEach(id=>$(id).value="");
- $("discount").value="0";$("advance").value="0";$("paymentMethod").value="Cash";
- $("serviceList").innerHTML="";
- setInvoiceNumber();setToday();addService();renderPreview();
-}
-
-/* HISTORY */
-function showHistory(){
- const history=readHistory();const list=$("historyList");list.innerHTML="";
- if(!history.length){list.innerHTML='<p class="empty">No saved invoices yet.</p>';return;}
- history.forEach((item,index)=>{
-  const d=document.createElement("div");d.className="history-item";
-  const title=document.createElement("strong");title.textContent=(item.number||"Invoice")+" · "+(item.customer||"Customer");
-  const small=document.createElement("small");small.textContent=(item.date||"")+" · LKR "+money(item.total);
-  const open=document.createElement("button");open.className="add-btn";open.type="button";open.textContent="Open";open.addEventListener("click",()=>loadInvoice(index));
-  const del=document.createElement("button");del.className="remove-btn";del.type="button";del.textContent="Delete";del.addEventListener("click",()=>deleteInvoice(index));
-  d.append(title,document.createElement("br"),small,document.createElement("br"),open,del);list.appendChild(d);
- });
-}
-function loadInvoice(index){
- const item=readHistory()[index];if(!item)return;
- $("invoiceNumber").value=item.number||makeInvoiceNumber();
- $("invoiceDate").value=item.date||getLocalDate();
- $("dueDate").value=item.dueDate||addDays($("invoiceDate").value,7);
- $("customerName").value=item.customer||"";$("customerAddress").value=item.address||"";
- $("customerPhone").value=item.phone||"";$("acModel").value=item.acModel||"";
- $("paymentMethod").value=item.paymentMethod||"Cash";$("discount").value=item.discount||0;
- $("advance").value=item.advance||0;$("notes").value=item.notes||"";
- $("serviceList").innerHTML="";
- (item.services||[]).forEach(s=>addService(s.description||"",s.quantity??1,s.rate??""));
- if(!item.services?.length)addService();
- calculateTotal();window.scrollTo({top:0,behavior:"smooth"});
-}
-function deleteInvoice(index){
- if(!confirm("Delete this saved invoice?"))return;
- const history=readHistory();history.splice(index,1);
- try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history));showHistory();}
- catch(error){alert("Could not update invoice history.");}
-}
-
-/* LOGO UPLOAD / SAVE */
-function updateLogoPreview(){
- const preview=$("logoPreview");
- if(currentLogo){preview.src=currentLogo;preview.style.display="block";$("logoStatus").textContent="Original company logo saved on this device.";}
- else{preview.removeAttribute("src");preview.style.display="none";$("logoStatus").textContent="Upload your original TechVibe logo.";}
- renderPreview();
-}
-async function persistLogo(data){
- let saved=false;
- // IndexedDB is tried first because it can store larger images than localStorage.
- try{await saveLogoToDB(data);saved=true;}catch(error){console.warn("IndexedDB logo save failed:",error);}
- if(!saved)saved=safeStorageSet(LOGO_LOCAL_KEY,data);
- if(!saved){alert("Logo could not be saved on this device. Try a smaller PNG or JPG image.");return;}
- currentLogo=data;updateLogoPreview();alert("Company logo saved successfully.");
-}
-async function loadSavedLogo(){
- currentLogo="";
- try{currentLogo=await readLogoFromDB();}catch(error){console.warn("Could not read logo from IndexedDB:",error);}
- if(!currentLogo)currentLogo=safeStorageGet(LOGO_LOCAL_KEY)||"";
- updateLogoPreview();
-}
-async function fileToOptimizedDataURL(file){
- if(!file||!file.type||!file.type.startsWith("image/"))throw new Error("Please select an image file.");
- if(file.size>15*1024*1024)throw new Error("Logo image must be 15 MB or smaller.");
- const source=await new Promise((resolve,reject)=>{
-  const reader=new FileReader();reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(new Error("Could not read image. Please select the image again."));
-  reader.readAsDataURL(file);
- });
- const img=await new Promise((resolve,reject)=>{
-  const image=new Image();image.onload=()=>resolve(image);
-  image.onerror=()=>reject(new Error("This image format is not supported. Please use JPG or PNG."));
-  image.src=source;
- });
- const max=1200;const scale=Math.min(1,max/Math.max(img.width,img.height));
- const canvas=document.createElement("canvas");
- canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
- const ctx=canvas.getContext("2d");
- if(!ctx)throw new Error("Could not process this image.");
- const isPng=file.type==="image/png";
- if(!isPng){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,canvas.width,canvas.height);}
- ctx.drawImage(img,0,0,canvas.width,canvas.height);
- return isPng?canvas.toDataURL("image/png"):canvas.toDataURL("image/jpeg",0.88);
-}
-$("logoInput").addEventListener("change",async event=>{
- const file=event.target.files&&event.target.files[0];if(!file)return;
- $("logoStatus").textContent="Uploading logo...";
- try{const data=await fileToOptimizedDataURL(file);await persistLogo(data);}
- catch(error){alert(error.message||"Could not upload logo.");$("logoStatus").textContent="Logo upload failed. Please try again.";}
- finally{event.target.value="";}
-});
-$("removeLogoBtn").addEventListener("click",async()=>{
- if(!currentLogo){alert("There is no saved logo to remove.");return;}
- if(!confirm("Remove the saved company logo?"))return;
- safeStorageRemove(LOGO_LOCAL_KEY);
- try{await deleteLogoFromDB();}catch(error){console.warn("Logo database delete failed:",error);}
- currentLogo="";updateLogoPreview();alert("Company logo removed.");
-});
-
-/* BUTTONS AND LIVE INPUTS */
-$("addServiceBtn").addEventListener("click",()=>addService());
-$("saveBtn").addEventListener("click",saveInvoice);
-$("downloadBtn").addEventListener("click",printInvoice);
-$("newBtn").addEventListener("click",newInvoice);
-["customerName","customerAddress","customerPhone","acModel","notes","discount","advance","paymentMethod"].forEach(id=>{
- $(id).addEventListener("input",calculateTotal);
- $(id).addEventListener("change",calculateTotal);
-});
-$("invoiceDate").addEventListener("input",updateDueDate);
-$("invoiceDate").addEventListener("change",updateDueDate);
-
-/* STARTUP - EACH PART IS INDEPENDENT SO ONE STORAGE ERROR CANNOT STOP THE APP */
-async function init(){
- setToday();
- setInvoiceNumber();
- try{await openLogoDB();}catch(error){console.warn("IndexedDB unavailable; local storage fallback will be used.",error);}
- try{await loadSavedLogo();}catch(error){console.warn("Logo restore failed:",error);currentLogo="";updateLogoPreview();}
- try{
-  const year=new Date().getFullYear();
-  const next=Math.max(getStoredSequence(year),getHighestInvoiceSequence(year)+1,1);
-  setStoredSequence(year,next);
- }catch(error){console.warn("Could not initialize invoice sequence:",error);}
- try{addService();}catch(error){console.error("Could not add initial service row:",error);}
- try{showHistory();}catch(error){console.error("Could not load invoice history:",error);}
- renderPreview();
-}
-init();
-</script>
-</body>
-                                                             </html>
+function getData(){let c=calc();return{no:$("invoiceNo").value,invoiceDate:$("invoiceDate").value,serviceDate:$("serviceDate").value,dueDate:$("dueDate").value,customer:$("customer").value,address:$("address").value,phone:$("phone").value,model:$("model").value,payment:$("payment").value,discount:c.disc,advance:c.adv,total:c.total,subtotal:c.sub,balance:c.bal,notes:$("notes").value,rows:c.rows}}
+function save(){let d=getData();if(!d.customer.trim()){alert("Please enter customer name.");$("customer").focus();return}if(!d.rows.some(r=>r.has)){alert("Please enter at least one service.");return}let h=history(),i=h.findIndex(x=>x.no===d.no);if(i>=0)h[i]=d;else h.unshift(d);try{localStorage.setItem(HKEY,JSON.stringify(h));bump();showHistory();alert("Invoice saved on this device.")}catch(e){alert("Could not save. Device storage may be full.")}}
+function showHistory(){let box=$("historyList"),h=history();box.innerHTML="";if(!h.length){box.innerHTML='<p class="hint">No saved invoices yet.</p>';return}h.slice(0,30).forEach(d=>{let div=document.createElement("div");div.className="history";let b=document.createElement("b");b.textContent=d.no+" · "+d.customer;let sm=document.createElement("small");sm.textContent=d.invoiceDate+" · LKR "+fmt(num(d.total));let op=document.createElement("button");op.className="pale";op.textContent="Open";op.onclick=()=>load(d);let del=document.createElement("button");del.className="red";del.textContent="Delete";del.onclick=()=>{if(confirm("Delete this invoice?")){let all=history().filter(x=>x.no!==d.no);localStorage.setItem(HKEY,JSON.stringify(all));showHistory()}};div.append(b,sm,op,del);box.append(div)})}
+function load(d){$("invoiceNo").value=d.no;$("invoiceDate").value=d.invoiceDate||today();$("serviceDate").value=d.serviceDate||"";$("dueDate").value=d.dueDate||"";$("customer").value=d.customer||"";$("address").value=d.address||"";$("phone").value=d.phone||"";$("model").value=d.model||"";$("payment").value=d.payment||"Cash";$("discount").value=d.discount||"";$("advance").value=d.advance||"";$("notes").value=d.notes||"";[...editRows.rows].forEach((r,i)=>{let x=(d.rows||[])[i]||{};r.querySelector(".desc").value=x.d||"";r.querySelector(".qty").value=x.q||"";r.querySelector(".rate").value=x.rate||""});update();window.scrollTo({top:0,behavior:"smooth"})}
+$("invoiceDate").addEventListener("change",()=>{if(!$("dueDate").value)$("dueDate").value=addDays($("invoiceDate").value,7);update()});
+["serviceDate","dueDate","customer","address","phone","model","payment","discount","advance","notes"].forEach(id=>{ $(id).addEventListener("input",update);$(id).addEventListener("change",update)});
+function applyLogo(data){if(!data)return;$("logoPreview").src=data;$("logoPreview").style.display="block";$("pLogo").innerHTML="";let im=document.createElement("img");im.src=data;im.className="plogo";im.alt="TechVibe logo";$("pLogo").append(im);$("logoStatus").textContent="Company logo saved on this device."}
+$("logoInput").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024){alert("Logo must be under 10 MB.");return}let rd=new FileReader();rd.onload=()=>{let image=new Image();image.onload=()=>{let scale=Math.min(1,1200/Math.max(image.width,image.height)),cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(image.width*scale));cv.height=Math.max(1,Math.round(image.height*scale));let ctx=cv.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(image,0,0,cv.width,cv.height);let data=cv.toDataURL("image/jpeg",.88);try{localStorage.setItem("tv_invoice_logo",data);applyLogo(data)}catch(err){applyLogo(data);alert("Logo loaded, but could not be saved permanently. Try a smaller image.")}};image.onerror=()=>alert("Could not open this image.");image.src=rd.result};rd.readAsDataURL(f)});
+$("save").onclick=save;$("print").onclick=()=>{update();window.print()};
+$("new").onclick=()=>{if(!confirm("Start a new invoice? Save the current invoice first if needed."))return;bump();$("invoiceNo").value=nextNo();let t=today();$("invoiceDate").value=t;$("serviceDate").value=t;$("dueDate").value=addDays(t,7);["customer","address","phone","model","discount","advance","notes"].forEach(id=>$(id).value="");$("payment").value="Cash";[...editRows.rows].forEach(r=>r.querySelectorAll("input").forEach(x=>x.value=""));update();window.scrollTo({top:0,behavior:"smooth"})};
+(function init(){let t=today();$("invoiceNo").value=nextNo();$("invoiceDate").value=t;$("serviceDate").value=t;$("dueDate").value=addDays(t,7);try{applyLogo(localStorage.getItem("tv_invoice_logo")||"")}catch(e){}update();showHistory()})();
+</script></body></html>
