@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -778,9 +777,23 @@ window.addEventListener("afterprint",resetPrintScale);
 
 $("save").onclick=save;
 
+/* Android APK uses its native PrintBridge. Browser version uses window.print(). */
 $("print").onclick=()=>{
   update();
-  window.print();
+
+  try{
+    if(
+      window.AndroidPrint &&
+      typeof window.AndroidPrint.print==="function"
+    ){
+      window.AndroidPrint.print();
+    }else{
+      window.print();
+    }
+  }catch(error){
+    console.error("TechVibe PDF Print Error:",error);
+    alert("PDF printing could not start. Please close and reopen the app, then try again.");
+  }
 };
 
 $("new").onclick=()=>{
