@@ -48,7 +48,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:poin
 .sums{max-width:400px;margin:12px 0 0 auto}
 .sumrow{display:flex;justify-content:space-between;padding:5px 7px;border-bottom:1px solid #e2edf5;font-size:13px}
 .preview{background:#eaf0f5;padding:12px;border-radius:8px;overflow:auto}
-.paper{background:#fff;max-width:794px;min-height:1122px;margin:auto;padding:30px 32px;color:var(--ink);box-shadow:0 2px 12px #102c4b18}
+.paper{background:#fff;max-width:794px;min-height:1122px;margin:auto;padding:30px 32px;color:var(--ink);box-shadow:0 2px 12px #102c4b18;display:flex;flex-direction:column}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:2px solid var(--navy);padding-bottom:11px}
 .plogo{max-width:145px;max-height:75px;object-fit:contain}
 .company{text-align:right;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
@@ -78,7 +78,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:poin
 .sig{border-top:0;padding-top:0;line-height:1.5}
 .sig:before{content:"";display:block;height:23mm;border-bottom:1px solid var(--navy);margin-bottom:7px}
 .footer{text-align:center;background:#f0f8ff;border-top:2px solid var(--blue);margin-top:auto;padding:10px;color:var(--navy);font-size:12px}
-.footer b{display:block;font-size:14px}
+.footer b{display:block;font-family:"Brush Script MT","Segoe Script","URW Chancery L",cursive;font-size:25px;font-style:italic;font-weight:600;line-height:1.25;letter-spacing:.2px}
 .history{border:1px solid var(--line);border-radius:7px;padding:10px;margin:8px 0;font-size:12px}
 .history small{display:block;color:#60758a;margin:5px 0}
 
@@ -94,6 +94,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:poin
   .pTable th,.pTable td{padding:5px 3px}
   .signs{gap:12px}
   .actions button{flex:1 1 100%}
+  .footer b{font-size:22px}
 }
 
 /* A4 PRINT - AUTOMATIC ONE PAGE FIT */
@@ -176,7 +177,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:poin
   .signs{font-size:10px;margin-top:10px;gap:15px}
   .sig:before{height:15mm;margin-bottom:5px}
   .footer{font-size:10px;padding:6px;margin-top:auto}
-  .footer b{font-size:12px}
+  .footer b{font-size:23px}
 
   .infocard h3,.pTable th,.pSums .balance,.pSums .grand,.footer{
     -webkit-print-color-adjust:exact;
@@ -253,7 +254,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:poin
 
 <div class="sums">
   <div class="sumrow"><span>Subtotal</span><b id="eSubtotal">—</b></div>
-  <div class="sumrow"><span>Total after Discount</span><b id="eTotal">—</b></div>
+  <div class="sumrow"><span>Total</span><b id="eTotal">—</b></div>
   <div class="sumrow"><span>Balance Due</span><b id="eBalance">—</b></div>
 </div>
 
@@ -328,7 +329,7 @@ button{border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:poin
   <div><span>Discount (LKR)</span><b id="pDiscount"></b></div>
   <div><span>Advance Paid (LKR)</span><b id="pAdvance"></b></div>
   <div class="balance"><span>Balance Due (LKR)</span><b id="pBalance"></b></div>
-  <div class="grand"><span>TOTAL AMOUNT (AFTER DISCOUNT)</span><b id="pTotal"></b></div>
+  <div class="grand"><span>Total</span><b id="pTotal"></b></div>
 </div>
 
 <div class="notes">
